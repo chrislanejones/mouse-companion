@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(mouse-companion VERSION 0.1.0 LANGUAGES C CXX)
+project(mouse-companion VERSION 0.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -13,6 +13,7 @@ include(GNUInstallDirs)
 find_package(Qt6 6.6 REQUIRED COMPONENTS Widgets DBus Test)
 find_package(KF6GlobalAccel REQUIRED)
 find_package(KF6GuiAddons REQUIRED)
+find_package(KF6ColorScheme 6.6 REQUIRED)
 find_package(PlasmaWaylandProtocols REQUIRED)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(WaylandClient REQUIRED IMPORTED_TARGET wayland-client)
@@ -36,7 +37,7 @@ target_compile_options(companion PUBLIC $<$<COMPILE_LANGUAGE:CXX>:-Wall -Wextra>
 add_executable(mouse-companion
   src/main.cpp src/app.cpp src/popup.cpp src/clipboardpage.cpp src/emojipage.cpp
   src/zonespage.cpp src/textpage.cpp src/settingspage.cpp data/resources.qrc)
-target_link_libraries(mouse-companion PRIVATE companion KF6::GlobalAccel)
+target_link_libraries(mouse-companion PRIVATE companion KF6::GlobalAccel KF6::ColorScheme)
 
 enable_testing()
 add_executable(unit tests/unit.cpp data/resources.qrc)

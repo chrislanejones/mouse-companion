@@ -2,7 +2,9 @@
 
 #include "ocr.h"
 
+#include <KColorSchemeManager>
 #include <QAction>
+#include <QButtonGroup>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QGridLayout>
@@ -28,6 +30,29 @@ SettingsPage::SettingsPage(App &app)
     auto *inside = new QWidget;
     auto *all = new QVBoxLayout(inside);
     all->setContentsMargins(0, 0, 6, 0);
+
+    // Colors. KDE repaints the open window, and remembers the choice itself.
+    auto *colors = new QButtonGroup(this);
+    auto *colorRow = new QHBoxLayout;
+    const struct { QString text, icon, scheme, tip; } choices[] = {
+        {tr("System"), "computer", "", tr("The same colors as the rest of KDE")},
+        {tr("Light"), "weather-clear", "BreezeLight", tr("Always light")},
+        {tr("Dark"), "weather-clear-night", "BreezeDark", tr("Always dark")},
+    };
+    for (const auto &choice : choices) {
+        auto *button = new QPushButton(QIcon::fromTheme(choice.icon), choice.text);
+        button->setToolTip(choice.tip);
+        button->setCheckable(true);
+        button->setChecked(KColorSchemeManager::instance()->activeSchemeId() == choice.scheme);
+        colors->addButton(button);
+        colorRow->addWidget(button, 1);
+        connect(button, &QPushButton::clicked, this, [scheme = choice.scheme] {
+            auto *manager = KColorSchemeManager::instance();
+            manager->activateScheme(manager->indexForSchemeId(scheme));
+        });
+    }
+    all->addWidget(heading(tr("Colors")));
+    all->addLayout(colorRow);
 
     // Keep awake
     m_awake = new QComboBox;

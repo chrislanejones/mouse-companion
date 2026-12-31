@@ -10,7 +10,7 @@ Wayland, which is the default there.
 | Emoji | Type a word, press Enter, it lands in your text | Win+. |
 | Zones | Splits each monitor into columns, like FancyZones | Win+← and Win+→ |
 | Text | Reads the words in scanned PDFs and pictures | Win+Shift+T to snip the screen |
-| Quick settings | Keep awake, shortcut keys, how much to remember | |
+| Quick settings | System, light or dark colors, keep awake, shortcut keys | |
 
 ## Install
 
@@ -53,6 +53,8 @@ installed on Arch or CachyOS, so please open an issue if something is off.
 - **Shift+Enter** or Shift+click pastes without formatting. **Ctrl+P** pins, **Delete**
   deletes, **Ctrl+1** to **Ctrl+5** switch tabs, and **Esc** closes.
 - **Keep awake** cannot stop a laptop sleeping when you shut the lid.
+- **Colors** follow KDE, and change with it while the window is open. Choose **Light** or
+  **Dark** in Quick settings to keep it that way whatever KDE uses.
 - Other languages for reading pictures: install `tesseract-data-spa` and so on.
 
 ## Working on it

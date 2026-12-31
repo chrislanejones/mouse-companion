@@ -1,5 +1,6 @@
 #include "app.h"
 
+#include <KColorSchemeManager>
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QDBusConnection>
@@ -40,7 +41,7 @@ int main(int argc, char *argv[])
     QApplication::setApplicationName("mouse-companion");
     QApplication::setOrganizationName("mouse-companion");
     QApplication::setApplicationDisplayName("Mouse Companion");
-    QApplication::setApplicationVersion("0.1.0");
+    QApplication::setApplicationVersion("0.2.0");
     QApplication::setDesktopFileName("mouse-companion"); // KWin's scripts know the app by this
     QApplication::setQuitOnLastWindowClosed(false);
     QApplication::setWindowIcon(QIcon::fromTheme("mouse-companion", QIcon(":/mouse-companion.svg")));
@@ -79,6 +80,7 @@ int main(int argc, char *argv[])
     const bool first = bus.registerService(Name);
     if (first) {
         quitOnSignals();
+        KColorSchemeManager::instance(); // puts back the light or dark choice from last time
         App app;
         bus.registerObject("/Companion", &app, QDBusConnection::ExportScriptableSlots);
         // Runs once the event loop is going, the same way as for a second command.
