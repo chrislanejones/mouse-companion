@@ -8,6 +8,7 @@ Wayland, which is the default there.
 | --- | --- | --- |
 | Clipboard | Everything you copied: text, pictures, files. Search, pin, paste | Win+V |
 | Emoji | Type a word, press Enter, it lands in your text | Win+. |
+| Accents | Type a letter for its accents, or a word such as "degree" for a symbol | Win+; |
 | Zones | Splits each monitor into columns, like FancyZones | Win+← and Win+→ |
 | Text | Reads the words in scanned PDFs and pictures | Win+Shift+T to snip the screen |
 | Tools | Screenshot, record, pick a color, measure, keep a window on top, resize pictures | See below |
@@ -52,7 +53,7 @@ installed on Arch or CachyOS, so please open an issue if something is off.
   recorded. Anything else you copy is kept, readable only by your user, until it is
   pushed out by newer copies or you clear it. **Pause** stops recording.
 - **Shift+Enter** or Shift+click pastes without formatting. **Ctrl+P** pins, **Delete**
-  deletes, **Ctrl+1** to **Ctrl+6** switch tabs, and **Esc** closes.
+  deletes, **Ctrl+1** to **Ctrl+7** switch tabs, and **Esc** closes.
 - **Tools** use PowerToys' keys: **Win+Shift+C** picks a color, **Win+Ctrl+T** keeps the
   window you are in on top, and **Win+Ctrl+Shift+M** measures. Screenshots and
   recordings open Spectacle.
@@ -83,6 +84,7 @@ file before letting it press keys.
 A new tab is a `Page` class, one `addTab` line in `src/popup.cpp`, and a name in the
 `Tab` list in `src/app.h`. The emoji list comes from
 [emojibase](https://github.com/milesj/emojibase) (MIT); `tools/make-emoji.mjs` rebuilds it.
+`tools/make-accents.py` holds the accents and symbols.
 
 ## License
 

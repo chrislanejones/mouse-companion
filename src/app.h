@@ -15,7 +15,7 @@ class QAction;
 class QScreen;
 class QSystemTrayIcon;
 
-enum class Tab { Clipboard, Emoji, Zones, Text, Tools, Settings };
+enum class Tab { Clipboard, Emoji, Accents, Zones, Text, Tools, Settings };
 
 struct Shortcut {
     QAction *action;

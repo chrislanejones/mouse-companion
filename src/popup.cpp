@@ -1,5 +1,6 @@
 #include "popup.h"
 
+#include "accentspage.h"
 #include "clipboardpage.h"
 #include "emojipage.h"
 #include "settingspage.h"
@@ -87,6 +88,7 @@ Popup::Popup(App &app)
     // In the order of the Tab enum.
     addTab(new ClipboardPage(app, *this), "edit-paste", tr("Clipboard"));
     addTab(new EmojiPage(app, *this), "smiley", tr("Emoji"));
+    addTab(new AccentsPage(app, *this), "accessories-character-map", tr("Accents and symbols"));
     addTab(new ZonesPage(app), "view-grid", tr("Zones"));
     addTab(m_text = new TextPage(app), "document-scan", tr("Text from images and PDFs"));
     addTab(new ToolsPage(app), "tools", tr("Tools"));

@@ -1,6 +1,7 @@
 <RCC>
   <qresource prefix="/">
     <file>emoji.tsv</file>
+    <file>accents.tsv</file>
     <file>companion.js</file>
     <file>zones.js</file>
     <file>mouse-companion.svg</file>

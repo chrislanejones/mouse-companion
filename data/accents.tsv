@@ -1,0 +1,327 @@
+á	0	a with acute		a
+Á	0	capital a with acute		A
+à	0	a with grave		a
+À	0	capital a with grave		A
+â	0	a with circumflex		a
+Â	0	capital a with circumflex		A
+ä	0	a with diaeresis	umlaut	a
+Ä	0	capital a with diaeresis	umlaut	A
+ã	0	a with tilde		a
+Ã	0	capital a with tilde		A
+å	0	a with ring above	ring	a
+Å	0	capital a with ring above	ring	A
+ā	0	a with macron		a
+Ā	0	capital a with macron		A
+æ	0	ae	ash ae	a
+Æ	0	capital ae	ash ae	A
+ą	0	a with ogonek		a
+Ą	0	capital a with ogonek		A
+ă	0	a with breve		a
+Ă	0	capital a with breve		A
+ß	0	sharp s	eszett german ss	b s
+ẞ	0	capital sharp s	eszett german ss	B S
+ç	0	c with cedilla	cedilla french	c
+Ç	0	capital c with cedilla	cedilla french	C
+ć	0	c with acute		c
+Ć	0	capital c with acute		C
+č	0	c with caron		c
+Č	0	capital c with caron		C
+ċ	0	c with dot above		c
+Ċ	0	capital c with dot above		C
+ĉ	0	c with circumflex		c
+Ĉ	0	capital c with circumflex		C
+ď	0	d with caron		d
+Ď	0	capital d with caron		D
+đ	0	d with stroke		d
+Đ	0	capital d with stroke		D
+ð	0	eth		d
+Ð	0	capital eth		D
+é	0	e with acute		e
+É	0	capital e with acute		E
+è	0	e with grave		e
+È	0	capital e with grave		E
+ê	0	e with circumflex		e
+Ê	0	capital e with circumflex		E
+ë	0	e with diaeresis		e
+Ë	0	capital e with diaeresis		E
+ē	0	e with macron		e
+Ē	0	capital e with macron		E
+ę	0	e with ogonek		e
+Ę	0	capital e with ogonek		E
+ě	0	e with caron		e
+Ě	0	capital e with caron		E
+ė	0	e with dot above		e
+Ė	0	capital e with dot above		E
+ə	0	schwa		e
+Ə	0	capital schwa		E
+ƒ	0	f with hook		f
+Ƒ	0	capital f with hook		F
+ğ	0	g with breve		g
+Ğ	0	capital g with breve		G
+ģ	0	g with cedilla		g
+Ģ	0	capital g with cedilla		G
+ġ	0	g with dot above		g
+Ġ	0	capital g with dot above		G
+ĝ	0	g with circumflex		g
+Ĝ	0	capital g with circumflex		G
+ħ	0	h with stroke		h
+Ħ	0	capital h with stroke		H
+ĥ	0	h with circumflex		h
+Ĥ	0	capital h with circumflex		H
+í	0	i with acute		i
+Í	0	capital i with acute		I
+ì	0	i with grave		i
+Ì	0	capital i with grave		I
+î	0	i with circumflex		i
+Î	0	capital i with circumflex		I
+ï	0	i with diaeresis		i
+Ï	0	capital i with diaeresis		I
+ī	0	i with macron		i
+Ī	0	capital i with macron		I
+į	0	i with ogonek		i
+Į	0	capital i with ogonek		I
+ı	0	dotless i		i
+I	0	capital i		I
+ĵ	0	j with circumflex		j
+Ĵ	0	capital j with circumflex		J
+ķ	0	k with cedilla		k
+Ķ	0	capital k with cedilla		K
+ł	0	l with stroke		l
+Ł	0	capital l with stroke		L
+ľ	0	l with caron		l
+Ľ	0	capital l with caron		L
+ļ	0	l with cedilla		l
+Ļ	0	capital l with cedilla		L
+ĺ	0	l with acute		l
+Ĺ	0	capital l with acute		L
+ñ	0	n with tilde	enye spanish	n
+Ñ	0	capital n with tilde	enye spanish	N
+ń	0	n with acute		n
+Ń	0	capital n with acute		N
+ň	0	n with caron		n
+Ň	0	capital n with caron		N
+ņ	0	n with cedilla		n
+Ņ	0	capital n with cedilla		N
+ŋ	0	eng		n
+Ŋ	0	capital eng		N
+ó	0	o with acute		o
+Ó	0	capital o with acute		O
+ò	0	o with grave		o
+Ò	0	capital o with grave		O
+ô	0	o with circumflex		o
+Ô	0	capital o with circumflex		O
+ö	0	o with diaeresis	umlaut	o
+Ö	0	capital o with diaeresis	umlaut	O
+õ	0	o with tilde		o
+Õ	0	capital o with tilde		O
+ø	0	o with stroke	slash	o
+Ø	0	capital o with stroke	slash	O
+ō	0	o with macron		o
+Ō	0	capital o with macron		O
+ő	0	o with double acute		o
+Ő	0	capital o with double acute		O
+œ	0	oe	oe	o
+Œ	0	capital oe	oe	O
+þ	0	thorn		p t
+Þ	0	capital thorn		P T
+ř	0	r with caron		r
+Ř	0	capital r with caron		R
+ŕ	0	r with acute		r
+Ŕ	0	capital r with acute		R
+ś	0	s with acute		s
+Ś	0	capital s with acute		S
+š	0	s with caron		s
+Š	0	capital s with caron		S
+ş	0	s with cedilla		s
+Ş	0	capital s with cedilla		S
+ș	0	s with comma below		s
+Ș	0	capital s with comma below		S
+ŝ	0	s with circumflex		s
+Ŝ	0	capital s with circumflex		S
+ť	0	t with caron		t
+Ť	0	capital t with caron		T
+ţ	0	t with cedilla		t
+Ţ	0	capital t with cedilla		T
+ț	0	t with comma below		t
+Ț	0	capital t with comma below		T
+ú	0	u with acute		u
+Ú	0	capital u with acute		U
+ù	0	u with grave		u
+Ù	0	capital u with grave		U
+û	0	u with circumflex		u
+Û	0	capital u with circumflex		U
+ü	0	u with diaeresis	umlaut	u
+Ü	0	capital u with diaeresis	umlaut	U
+ū	0	u with macron		u
+Ū	0	capital u with macron		U
+ů	0	u with ring above		u
+Ů	0	capital u with ring above		U
+ű	0	u with double acute		u
+Ű	0	capital u with double acute		U
+ų	0	u with ogonek		u
+Ų	0	capital u with ogonek		U
+ŭ	0	u with breve		u
+Ŭ	0	capital u with breve		U
+ŵ	0	w with circumflex		w
+Ŵ	0	capital w with circumflex		W
+ẃ	0	w with acute		w
+Ẃ	0	capital w with acute		W
+ẁ	0	w with grave		w
+Ẁ	0	capital w with grave		W
+ẅ	0	w with diaeresis		w
+Ẅ	0	capital w with diaeresis		W
+ý	0	y with acute		y
+Ý	0	capital y with acute		Y
+ÿ	0	y with diaeresis		y
+Ÿ	0	capital y with diaeresis		Y
+ŷ	0	y with circumflex		y
+Ŷ	0	capital y with circumflex		Y
+ž	0	z with caron		z
+Ž	0	capital z with caron		Z
+ź	0	z with acute		z
+Ź	0	capital z with acute		Z
+ż	0	z with dot above		z
+Ż	0	capital z with dot above		Z
+ª	1	feminine ordinal indicator		a A
+©	1	copyright	c	c C
+°	1	degree	temperature	d D o O
+¡	1	inverted exclamation mark	spanish	i I
+º	1	masculine ordinal indicator		o O
+¶	1	pilcrow	paragraph	p P
+¿	1	inverted question mark	spanish	q Q
+®	1	registered	r	r R
+§	1	section	law paragraph	s S
+™	1	trade mark	tm trademark	t T
+“	1	left double quotation mark	quote open curly	
+”	1	right double quotation mark	quote close curly	
+‘	1	left single quotation mark	quote open curly	
+’	1	right single quotation mark	quote apostrophe curly	
+«	1	left double angle quotation mark	quote french guillemet	
+»	1	right double angle quotation mark	quote french guillemet	
+‹	1	single left angle quotation mark		
+›	1	single right angle quotation mark		
+„	1	double low-9 quotation mark		
+‚	1	single low-9 quotation mark		
+–	1	en dash		
+—	1	em dash		
+…	1	horizontal ellipsis	dots ellipsis	
+•	1	bullet	dot	
+·	1	middle dot	middle dot	
+†	1	dagger		
+‡	1	double dagger		
+′	1	prime		
+″	1	double prime		
+№	1	numero		
+¢	2	cent		c C
+€	2	euro	eur	e E
+£	2	pound	gbp british	l L p P
+$	2	dollar	usd	s S
+¥	2	yen	jpy japanese yuan	y Y
+₹	2	indian rupee	inr indian	
+₽	2	ruble		
+₩	2	won		
+₿	2	bitcoin	btc	
+₺	2	turkish lira		
+₪	2	new sheqel		
+₫	2	dong		
+₱	2	peso		
+₴	2	hryvnia		
+µ	3	micro	micro mu	m M
+π	3	greek pi		p P
+×	3	multiplication	times multiply	x X
+±	3	plus-minus		
+÷	3	division	divide	
+≈	3	almost equal to	approximately about	
+≠	3	not equal to	not equal unequal	
+≤	3	less-than or equal to	less equal	
+≥	3	greater-than or equal to	greater equal more	
+∞	3	infinity		
+√	3	square root	root	
+∑	3	n-ary summation	sum	
+∏	3	n-ary product		
+∂	3	partial differential		
+∫	3	integral		
+∆	3	increment		
+‰	3	per mille		
+¬	3	not		
+∈	3	element of		
+∉	3	not an element of		
+∩	3	intersection		
+∪	3	union		
+⊂	3	subset of		
+∅	3	empty set		
+¼	3	one quarter	quarter	
+½	3	one half	half	
+¾	3	three quarters	quarters	
+⅓	3	one third		
+⅔	3	two thirds		
+⅛	3	one eighth		
+¹	3	superscript one		
+²	3	superscript two	squared power	
+³	3	superscript three	cubed power	
+⁴	3	superscript four		
+ⁿ	3	superscript n		
+₀	3	subscript zero		
+₁	3	subscript one		
+₂	3	subscript two		
+₃	3	subscript three		
+←	4	leftwards arrow		
+→	4	rightwards arrow		
+↑	4	upwards arrow		
+↓	4	downwards arrow		
+↔	4	left right arrow		
+↕	4	up down arrow		
+↗	4	north east arrow		
+↘	4	south east arrow		
+↙	4	south west arrow		
+↖	4	north west arrow		
+⇐	4	leftwards double arrow		
+⇒	4	rightwards double arrow		
+⇔	4	left right double arrow		
+↩	4	leftwards arrow with hook		
+↪	4	rightwards arrow with hook		
+⏎	4	return symbol	enter return	
+✓	4	check mark	tick yes	
+✗	4	ballot x	cross no	
+★	4	black star		
+☆	4	white star		
+■	4	black square		
+□	4	white square		
+▲	4	black up triangle		
+▼	4	black down triangle		
+◆	4	black diamond		
+○	4	white circle		
+●	4	black circle		
+α	5	greek alpha		a A
+β	5	greek beta		b B
+δ	5	greek delta		d D
+γ	5	greek gamma		g G
+λ	5	greek lamda		l L
+ω	5	greek omega		o O
+σ	5	greek sigma		s S
+ε	5	greek epsilon		
+ζ	5	greek zeta		
+η	5	greek eta		
+θ	5	greek theta		
+ι	5	greek iota		
+κ	5	greek kappa		
+μ	5	greek mu		
+ν	5	greek nu		
+ξ	5	greek xi		
+ο	5	greek omicron		
+ρ	5	greek rho		
+τ	5	greek tau		
+υ	5	greek upsilon		
+φ	5	greek phi		
+χ	5	greek chi		
+ψ	5	greek psi		
+Γ	5	greek capital gamma		
+Δ	5	greek capital delta		
+Θ	5	greek capital theta		
+Λ	5	greek capital lamda		
+Ξ	5	greek capital xi		
+Π	5	greek capital pi		
+Σ	5	greek capital sigma		
+Φ	5	greek capital phi		
+Ψ	5	greek capital psi		
+Ω	5	greek capital omega		

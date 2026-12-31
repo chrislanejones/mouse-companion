@@ -41,7 +41,7 @@ int main(int argc, char *argv[])
     QApplication::setApplicationName("mouse-companion");
     QApplication::setOrganizationName("mouse-companion");
     QApplication::setApplicationDisplayName("Mouse Companion");
-    QApplication::setApplicationVersion("0.3.0");
+    QApplication::setApplicationVersion("0.4.0");
     QApplication::setDesktopFileName("mouse-companion"); // KWin's scripts know the app by this
     QApplication::setQuitOnLastWindowClosed(false);
     QApplication::setWindowIcon(QIcon::fromTheme("mouse-companion", QIcon(":/mouse-companion.svg")));
@@ -50,7 +50,7 @@ int main(int argc, char *argv[])
     parser.setApplicationDescription("Clipboard history, emoji, screen zones, text from images, small tools, and keep awake.");
     parser.addHelpOption();
     parser.addVersionOption();
-    const QStringList tabs{"clipboard", "emoji", "zones", "text", "tools", "settings"}; // as in enum Tab
+    const QStringList tabs{"clipboard", "emoji", "accents", "zones", "text", "tools", "settings"}; // as in enum Tab
     for (const auto &tab : tabs)
         parser.addOption({tab, "Open the " + tab + " tab."});
     const struct { QString option, method, help; bool files; } commands[] = {

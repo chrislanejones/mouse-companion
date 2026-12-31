@@ -157,6 +157,24 @@ private Q_SLOTS:
         QCOMPARE(allEmoji().size(), 1923);
     }
 
+    void accents()
+    {
+        const auto first = [](const QString &query) { return searchAccents(query).value(0) ? searchAccents(query)[0]->symbol : ""; };
+        QCOMPARE(first("e"), "é");
+        QCOMPARE(first("E"), "É");
+        QCOMPARE(first("n"), "ñ");
+        QCOMPARE(first("S"), "ẞ");
+        QCOMPARE(first("euro"), "€");
+        QCOMPARE(first("degree"), "°");
+        QCOMPARE(first("em dash"), "—");
+        QCOMPARE(first("half"), "½");
+        QCOMPARE(first("v"), "");
+        QSet<QString> once;
+        for (const auto &accent : allAccents())
+            once << accent.symbol;
+        QCOMPARE(once.size(), allAccents().size());
+    }
+
     void widths()
     {
         const auto thirds = KWin::parseWidths("1 1 1");

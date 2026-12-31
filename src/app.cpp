@@ -43,6 +43,7 @@ App::App()
 
     addShortcut("clipboard", tr("Clipboard history"), QKeySequence("Meta+V"), [this] { Show(int(Tab::Clipboard)); });
     addShortcut("emoji", tr("Emoji picker"), QKeySequence("Meta+."), [this] { Show(int(Tab::Emoji)); });
+    addShortcut("accents", tr("Accents and symbols"), QKeySequence("Meta+;"), [this] { Show(int(Tab::Accents)); });
     addShortcut("snip", tr("Copy text from the screen"), QKeySequence("Meta+Shift+T"), [this] { Snip(); });
     addShortcut("zone-left", tr("Move window one zone left"), QKeySequence("Meta+Left"),
                 [this] { kwin.moveToZone(-1, zonedScreens()); });
@@ -431,6 +432,8 @@ void App::makeTray()
     auto *menu = new QMenu(m_popup);
     menu->addAction(QIcon::fromTheme("edit-paste"), tr("Clipboard history"), this, [this] { Show(int(Tab::Clipboard)); });
     menu->addAction(QIcon::fromTheme("smiley"), tr("Emoji picker"), this, [this] { Show(int(Tab::Emoji)); });
+    menu->addAction(QIcon::fromTheme("accessories-character-map"), tr("Accents and symbols"), this,
+                    [this] { Show(int(Tab::Accents)); });
     menu->addAction(QIcon::fromTheme("document-scan"), tr("Copy text from the screen"), this, &App::Snip);
     menu->addAction(QIcon::fromTheme("tools"), tr("Tools"), this, [this] { Show(int(Tab::Tools)); });
     menu->addSeparator();

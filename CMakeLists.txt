@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(mouse-companion VERSION 0.3.0 LANGUAGES C CXX)
+project(mouse-companion VERSION 0.4.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -36,7 +36,8 @@ target_link_libraries(companion PUBLIC
 target_compile_options(companion PUBLIC $<$<COMPILE_LANGUAGE:CXX>:-Wall -Wextra>)
 
 add_executable(mouse-companion
-  src/main.cpp src/app.cpp src/popup.cpp src/clipboardpage.cpp src/emojipage.cpp
+  src/main.cpp src/app.cpp src/popup.cpp src/clipboardpage.cpp
+  src/gridpage.cpp src/emojipage.cpp src/accentspage.cpp
   src/zonespage.cpp src/textpage.cpp src/settingspage.cpp
   src/toolspage.cpp src/ruler.cpp src/resizedialog.cpp data/resources.qrc)
 target_link_libraries(mouse-companion PRIVATE companion KF6::GlobalAccel KF6::ColorScheme)
