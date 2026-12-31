@@ -6,6 +6,7 @@
 
 class QButtonGroup;
 class QFrame;
+class QLabel;
 class QStackedWidget;
 class QToolButton;
 class TextPage;
@@ -17,6 +18,9 @@ class Page : public QWidget
 public:
     using QWidget::QWidget;
     virtual void opened() {}
+
+protected:
+    static QLabel *heading(const QString &text);
 };
 
 // The window that opens at the pointer.

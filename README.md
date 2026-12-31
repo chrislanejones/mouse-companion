@@ -10,6 +10,7 @@ Wayland, which is the default there.
 | Emoji | Type a word, press Enter, it lands in your text | Win+. |
 | Zones | Splits each monitor into columns, like FancyZones | Win+← and Win+→ |
 | Text | Reads the words in scanned PDFs and pictures | Win+Shift+T to snip the screen |
+| Tools | Screenshot, record, pick a color, measure, keep a window on top, resize pictures | See below |
 | Quick settings | System, light or dark colors, keep awake, shortcut keys | |
 
 ## Install
@@ -51,7 +52,12 @@ installed on Arch or CachyOS, so please open an issue if something is off.
   recorded. Anything else you copy is kept, readable only by your user, until it is
   pushed out by newer copies or you clear it. **Pause** stops recording.
 - **Shift+Enter** or Shift+click pastes without formatting. **Ctrl+P** pins, **Delete**
-  deletes, **Ctrl+1** to **Ctrl+5** switch tabs, and **Esc** closes.
+  deletes, **Ctrl+1** to **Ctrl+6** switch tabs, and **Esc** closes.
+- **Tools** use PowerToys' keys: **Win+Shift+C** picks a color, **Win+Ctrl+T** keeps the
+  window you are in on top, and **Win+Ctrl+Shift+M** measures. Screenshots and
+  recordings open Spectacle.
+- **Resize pictures** is also in Dolphin's right-click menu. It makes copies beside the
+  originals, turned the right way up, without the camera's date and place.
 - **Keep awake** cannot stop a laptop sleeping when you shut the lid.
 - **Colors** follow KDE, and change with it while the window is open. Choose **Light** or
   **Dark** in Quick settings to keep it that way whatever KDE uses.
@@ -70,6 +76,7 @@ file before letting it press keys.
 | --- | --- |
 | `src/app.cpp` | Joins everything up: pasting, shortcuts, zones, tray |
 | `src/popup.cpp`, `src/*page.cpp` | The window, and one file per tab |
+| `src/pictures.cpp`, `src/ruler.cpp` | Resizing and color text, and the screen ruler |
 | `data/companion.js` | Runs inside KWin: opens the window at the pointer |
 | `data/zones.js` | Runs inside KWin: builds zones and moves windows |
 

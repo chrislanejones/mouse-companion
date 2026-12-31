@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Service
+MimeType=image/png;image/jpeg;image/tiff;image/webp;image/bmp;
+Actions=resize;
+X-KDE-Priority=TopLevel
+
+[Desktop Action resize]
+Name=Resize pictures
+Icon=mouse-companion
+Exec=@BIN@ --resize %F

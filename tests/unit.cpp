@@ -2,6 +2,7 @@
 #include "history.h"
 #include "keyboard.h"
 #include "kwin.h"
+#include "pictures.h"
 
 #include <QTemporaryDir>
 #include <QTest>
@@ -164,6 +165,49 @@ private Q_SLOTS:
         QCOMPARE(KWin::parseWidths("30, 40, 30%"), (QList<double>{0.3, 0.4, 0.3}));
         for (const auto *bad : {"", "100", "0 1", "1 99", "abc", "1 1 1 1 1 1 1 1 1"})
             QVERIFY2(KWin::parseWidths(bad).isEmpty(), bad);
+    }
+
+    void colors()
+    {
+        QCOMPARE(colorTexts(QColor("#1e90ff")), (QStringList{"#1e90ff", "rgb(30, 144, 255)", "hsl(210, 100%, 56%)"}));
+        QCOMPARE(colorTexts(Qt::white)[2], "hsl(0, 0%, 100%)");
+    }
+
+    void resizingMakesCopies()
+    {
+        QTemporaryDir folder;
+        const auto file = folder.filePath("a photo.v2.jpg");
+        QImage(400, 100, QImage::Format_RGB32).save(file);
+        const auto before = QFileInfo(file).size();
+        const auto made = resizeCopy(file, 200);
+        QCOMPARE(QFileInfo(made).fileName(), "a photo.v2-200.jpg");
+        QCOMPARE(QImage(made).size(), QSize(200, 50));
+        QCOMPARE(QFileInfo(resizeCopy(file, 200)).fileName(), "a photo.v2-200-2.jpg"); // never over another file
+        QCOMPARE(QImage(resizeCopy(file, 4000)).size(), QSize(400, 100)); // never bigger
+        QCOMPARE(QFileInfo(file).size(), before);
+    }
+
+    void resizingKeepsTheKindOfPicture()
+    {
+        QTemporaryDir folder;
+        QImage clear(300, 300, QImage::Format_ARGB32);
+        clear.fill(Qt::transparent);
+        clear.save(folder.filePath("logo.png"));
+        const auto made = resizeCopy(folder.filePath("logo.png"), 100);
+        QCOMPARE(QFileInfo(made).fileName(), "logo-100.png");
+        QCOMPARE(QImage(made).pixelColor(5, 5).alpha(), 0);
+    }
+
+    void resizingSaysWhyItCannot()
+    {
+        QTemporaryDir folder;
+        QFile file(folder.filePath("broken.png"));
+        QVERIFY(file.open(QIODevice::WriteOnly) && file.write("no") == 2);
+        file.close();
+        QString why;
+        QVERIFY(resizeCopy(file.fileName(), 100, &why).isEmpty());
+        QVERIFY(!why.isEmpty());
+        QCOMPARE(QDir(folder.path()).entryList(QDir::Files).size(), 1);
     }
 
     void terminals()

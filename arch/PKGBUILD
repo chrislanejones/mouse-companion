@@ -1,9 +1,9 @@
 # Builds the code one folder up. Run "makepkg -si" in this folder, which has to stay
 # separate: makepkg uses "src" next to the PKGBUILD as scratch space and may empty it.
 pkgname=mouse-companion
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
-pkgdesc="Clipboard history, emoji, screen zones, text from images, and keep awake, at your mouse pointer (KDE Plasma)"
+pkgdesc="Clipboard history, emoji, screen zones, text from images, small tools, and keep awake, at your mouse pointer (KDE Plasma)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/chrislanejones/mouse-companion"
 license=('MIT')

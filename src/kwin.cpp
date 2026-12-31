@@ -110,6 +110,11 @@ void KWin::focusPrevious()
     runOnce("focusPrevious();");
 }
 
+void KWin::toggleOnTop()
+{
+    runOnce("toggleOnTop();");
+}
+
 void KWin::editZones()
 {
     auto message = QDBusMessage::createMethodCall("org.kde.kglobalaccel", "/component/kwin",

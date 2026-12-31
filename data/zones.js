@@ -102,9 +102,22 @@ function moveToZone(step, zonedScreens) {
     putInZone(window, step > 0 ? zones[0] : zones[zones.length - 1]);
 }
 
+// The window you were using, whether or not the popup is open over it.
+function lastUsed() {
+    return Array.from(workspace.stackingOrder).filter(w =>
+        w.normalWindow && !w.minimized && w.resourceClass != "mouse-companion").pop();
+}
+
 // Used when the popup is pinned open and focus has to go back by itself.
 function focusPrevious() {
-    const windows = Array.from(workspace.stackingOrder).filter(w =>
-        w.normalWindow && !w.minimized && w.resourceClass != "mouse-companion");
-    if (windows.length) workspace.activeWindow = windows[windows.length - 1];
+    const window = lastUsed();
+    if (window) workspace.activeWindow = window;
+}
+
+function toggleOnTop() {
+    const active = workspace.activeWindow;
+    const window = active && active.normalWindow && active.resourceClass != "mouse-companion" ? active : lastUsed();
+    if (!window) return;
+    window.keepAbove = !window.keepAbove;
+    tellApp("OnTopChanged", window.caption, window.keepAbove);
 }

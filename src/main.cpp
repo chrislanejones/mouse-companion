@@ -7,8 +7,8 @@
 #include <QDBusMessage>
 #include <QFileInfo>
 #include <QIcon>
-
 #include <QSocketNotifier>
+#include <QTimer>
 
 #include <csignal>
 #include <sys/socket.h>
@@ -41,22 +41,30 @@ int main(int argc, char *argv[])
     QApplication::setApplicationName("mouse-companion");
     QApplication::setOrganizationName("mouse-companion");
     QApplication::setApplicationDisplayName("Mouse Companion");
-    QApplication::setApplicationVersion("0.2.0");
+    QApplication::setApplicationVersion("0.3.0");
     QApplication::setDesktopFileName("mouse-companion"); // KWin's scripts know the app by this
     QApplication::setQuitOnLastWindowClosed(false);
     QApplication::setWindowIcon(QIcon::fromTheme("mouse-companion", QIcon(":/mouse-companion.svg")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription("Clipboard history, emoji, screen zones, text from images, and keep awake.");
+    parser.setApplicationDescription("Clipboard history, emoji, screen zones, text from images, small tools, and keep awake.");
     parser.addHelpOption();
     parser.addVersionOption();
-    const QStringList tabs{"clipboard", "emoji", "zones", "text", "settings"};
+    const QStringList tabs{"clipboard", "emoji", "zones", "text", "tools", "settings"}; // as in enum Tab
     for (const auto &tab : tabs)
         parser.addOption({tab, "Open the " + tab + " tab."});
-    parser.addOption({"snip", "Copy text from a part of the screen."});
-    parser.addOption({"ocr", "Read the text in these PDFs or pictures."});
+    const struct { QString option, method, help; bool files; } commands[] = {
+        {"snip", "Snip", "Copy text from a part of the screen.", false},
+        {"color", "PickColor", "Pick a color from the screen.", false},
+        {"measure", "Measure", "Measure something on the screen.", false},
+        {"on-top", "KeepOnTop", "Keep the current window on top, or stop.", false},
+        {"ocr", "ReadFiles", "Read the text in these PDFs or pictures.", true},
+        {"resize", "ResizePictures", "Make smaller copies of these pictures.", true},
+    };
+    for (const auto &command : commands)
+        parser.addOption({command.option, command.help});
     parser.addOption({"hidden", "Start in the background."});
-    parser.addPositionalArgument("files", "Files for --ocr.", "[files...]");
+    parser.addPositionalArgument("files", "Files for --ocr and --resize.", "[files...]");
     parser.process(qt);
 
     QString method = "Show";
@@ -65,16 +73,20 @@ int main(int argc, char *argv[])
         if (parser.isSet(tabs[i]))
             arguments = {i};
     }
-    if (parser.isSet("snip")) {
-        method = "Snip";
-        arguments = {};
-    } else if (parser.isSet("ocr")) {
-        QStringList files;
-        for (const auto &file : parser.positionalArguments())
-            files << QFileInfo(file).absoluteFilePath();
-        method = "ReadFiles";
-        arguments = {files};
+    for (const auto &command : commands) {
+        if (!parser.isSet(command.option))
+            continue;
+        method = command.method;
+        arguments.clear();
+        if (command.files) {
+            QStringList files;
+            for (const auto &file : parser.positionalArguments())
+                files << QFileInfo(file).absoluteFilePath();
+            arguments << files;
+        }
     }
+    auto call = QDBusMessage::createMethodCall(Name, "/Companion", "org.mousecompanion.Companion", method);
+    call.setArguments(arguments);
 
     auto bus = QDBusConnection::sessionBus();
     const bool first = bus.registerService(Name);
@@ -85,20 +97,11 @@ int main(int argc, char *argv[])
         bus.registerObject("/Companion", &app, QDBusConnection::ExportScriptableSlots);
         // Runs once the event loop is going, the same way as for a second command.
         if (!parser.isSet("hidden"))
-            QMetaObject::invokeMethod(&app, [&app, method, arguments] {
-                if (method == "Snip")
-                    app.Snip();
-                else if (method == "ReadFiles")
-                    app.ReadFiles(arguments[0].toStringList());
-                else
-                    app.Show(arguments[0].toInt());
-            }, Qt::QueuedConnection);
+            QTimer::singleShot(0, &app, [&bus, &call] { bus.send(call); });
         return qt.exec();
     }
     if (parser.isSet("hidden"))
         return 0;
-    auto call = QDBusMessage::createMethodCall(Name, "/Companion", "org.mousecompanion.Companion", method);
-    call.setArguments(arguments);
     const auto reply = bus.call(call);
     if (reply.type() == QDBusMessage::ErrorMessage) {
         qWarning("%s", qPrintable(reply.errorMessage()));

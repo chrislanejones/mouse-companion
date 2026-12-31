@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
 Name=Mouse Companion
-Comment=Clipboard history, emoji, screen zones, text from images, and keep awake
+Comment=Clipboard history, emoji, screen zones, text from images, small tools, and keep awake
 Exec=@BIN@
 Icon=mouse-companion
 Categories=Utility;Qt;KDE;
-Keywords=clipboard;paste;emoji;zones;fancyzones;ocr;awake;powertoys;
+Keywords=clipboard;paste;emoji;zones;fancyzones;ocr;awake;powertoys;color;ruler;resize;
 StartupNotify=false
 # KWin only lets an app press Ctrl+V for you when its launcher asks for this.
 X-KDE-Wayland-Interfaces=org_kde_kwin_fake_input

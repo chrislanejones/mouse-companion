@@ -6,6 +6,15 @@
 #include <linux/input-event-codes.h>
 #include <wayland-client.h>
 
+static void letGo(org_kde_kwin_fake_input *input)
+{
+    // KWin drops the connection of an app that sends "destroy" to an older version.
+    if (org_kde_kwin_fake_input_get_version(input) >= ORG_KDE_KWIN_FAKE_INPUT_DESTROY_SINCE_VERSION)
+        org_kde_kwin_fake_input_destroy(input);
+    else
+        wl_proxy_destroy(reinterpret_cast<wl_proxy *>(input));
+}
+
 Keyboard::Keyboard()
 {
     auto *wayland = qGuiApp->nativeInterface<QNativeInterface::QWaylandApplication>();
@@ -24,7 +33,7 @@ Keyboard::Keyboard()
         [](void *data, wl_registry *registry, uint32_t name, const char *interface, uint32_t version) {
             if (qstrcmp(interface, org_kde_kwin_fake_input_interface.name) == 0) {
                 static_cast<Keyboard *>(data)->m_input = static_cast<org_kde_kwin_fake_input *>(
-                    wl_registry_bind(registry, name, &org_kde_kwin_fake_input_interface, std::min(version, 4u)));
+                    wl_registry_bind(registry, name, &org_kde_kwin_fake_input_interface, std::min(version, 5u)));
             }
         },
         [](void *, wl_registry *, uint32_t) {}};
@@ -35,7 +44,7 @@ Keyboard::Keyboard()
     if (m_input) {
         wl_proxy_set_queue(reinterpret_cast<wl_proxy *>(m_input), nullptr);
         if (org_kde_kwin_fake_input_get_version(m_input) < ORG_KDE_KWIN_FAKE_INPUT_KEYBOARD_KEY_SINCE_VERSION) {
-            org_kde_kwin_fake_input_destroy(m_input);
+            letGo(m_input);
             m_input = nullptr;
         } else {
             org_kde_kwin_fake_input_authenticate(m_input, "Mouse Companion", "Paste the item you picked");
@@ -47,7 +56,7 @@ Keyboard::Keyboard()
 Keyboard::~Keyboard()
 {
     if (m_input)
-        org_kde_kwin_fake_input_destroy(m_input);
+        letGo(m_input);
 }
 
 void Keyboard::key(unsigned code, bool down)

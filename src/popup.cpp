@@ -4,6 +4,7 @@
 #include "emojipage.h"
 #include "settingspage.h"
 #include "textpage.h"
+#include "toolspage.h"
 #include "zonespage.h"
 
 #include <QApplication>
@@ -17,6 +18,13 @@
 #include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
+
+QLabel *Page::heading(const QString &text)
+{
+    auto *label = new QLabel("<b>" + text + "</b>");
+    label->setContentsMargins(0, 8, 0, 0);
+    return label;
+}
 
 Popup::Popup(App &app)
     : m_app(app)
@@ -81,6 +89,7 @@ Popup::Popup(App &app)
     addTab(new EmojiPage(app, *this), "smiley", tr("Emoji"));
     addTab(new ZonesPage(app), "view-grid", tr("Zones"));
     addTab(m_text = new TextPage(app), "document-scan", tr("Text from images and PDFs"));
+    addTab(new ToolsPage(app), "tools", tr("Tools"));
     addTab(new SettingsPage(app), "configure", tr("Quick settings"));
 
     connect(m_tabs, &QButtonGroup::idToggled, this, [this](int id, bool on) {

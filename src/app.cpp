@@ -2,12 +2,19 @@
 
 #include "ocr.h"
 #include "popup.h"
+#include "pictures.h"
+#include "resizedialog.h"
+#include "ruler.h"
 
 #include <KGlobalAccel>
 #include <KGlobalShortcutInfo>
 #include <KSystemClipboard>
 #include <QAction>
 #include <QApplication>
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
 #include <QDir>
 #include <QFileInfo>
 #include <QMenu>
@@ -41,6 +48,11 @@ App::App()
                 [this] { kwin.moveToZone(-1, zonedScreens()); });
     addShortcut("zone-right", tr("Move window one zone right"), QKeySequence("Meta+Right"),
                 [this] { kwin.moveToZone(1, zonedScreens()); });
+
+    // The same keys as PowerToys.
+    addShortcut("color", tr("Pick a color"), QKeySequence("Meta+Shift+C"), [this] { PickColor(); });
+    addShortcut("on-top", tr("Keep window on top"), QKeySequence("Meta+Ctrl+T"), [this] { KeepOnTop(); });
+    addShortcut("measure", tr("Measure the screen"), QKeySequence("Meta+Ctrl+Shift+M"), [this] { Measure(); });
 
     // Normally KWin says when focus is back. This covers it never saying so.
     m_pasteFallback.setSingleShot(true);
@@ -202,6 +214,67 @@ void App::ReadFiles(const QStringList &files)
     m_popup->readFiles(files);
 }
 
+// --- Tools -------------------------------------------------------------------
+
+void App::spectacle(const QStringList &arguments)
+{
+    m_popup->hide();
+    if (!QProcess::startDetached("spectacle", arguments))
+        notify(tr("Cannot open Spectacle"), tr("Install Spectacle, KDE's screenshot tool."));
+}
+
+void App::PickColor()
+{
+    m_popup->hide();
+    // Only KWin can see the whole screen. It answers once you have clicked somewhere.
+    const auto call = QDBusMessage::createMethodCall("org.kde.KWin", "/ColorPicker", "org.kde.kwin.ColorPicker", "pick");
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call, 5 * 60 * 1000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
+        watcher->deleteLater();
+        if (watcher->isError()) {
+            if (!watcher->error().name().endsWith("Cancelled")) // Esc was pressed
+                notify(tr("Could not pick a color"), watcher->error().message());
+            return;
+        }
+        uint rgb = 0;
+        const auto answer = watcher->reply().arguments().value(0).value<QDBusArgument>();
+        answer.beginStructure();
+        answer >> rgb;
+        answer.endStructure();
+        const QColor color = QColor::fromRgb(rgb);
+        QSettings().setValue("color/last", color.name());
+        copyText(color.name());
+        notify(tr("%1 copied").arg(color.name()), tr("The Tools tab has it as RGB and HSL too."));
+    });
+}
+
+void App::Measure()
+{
+    m_popup->hide();
+    Ruler::open();
+}
+
+void App::KeepOnTop()
+{
+    m_popup->hide();
+    kwin.toggleOnTop();
+}
+
+void App::OnTopChanged(const QString &window, bool onTop)
+{
+    notify(onTop ? tr("Stays on top") : tr("No longer on top"), window);
+}
+
+void App::ResizePictures(const QStringList &files)
+{
+    if (files.isEmpty())
+        return;
+    m_popup->hide();
+    auto *dialog = new ResizeDialog(files);
+    dialog->show();
+    dialog->activateWindow();
+}
+
 // --- Zones -------------------------------------------------------------------
 
 static QString zoneKey(const QScreen *screen)
@@ -359,6 +432,7 @@ void App::makeTray()
     menu->addAction(QIcon::fromTheme("edit-paste"), tr("Clipboard history"), this, [this] { Show(int(Tab::Clipboard)); });
     menu->addAction(QIcon::fromTheme("smiley"), tr("Emoji picker"), this, [this] { Show(int(Tab::Emoji)); });
     menu->addAction(QIcon::fromTheme("document-scan"), tr("Copy text from the screen"), this, &App::Snip);
+    menu->addAction(QIcon::fromTheme("tools"), tr("Tools"), this, [this] { Show(int(Tab::Tools)); });
     menu->addSeparator();
     auto *keepAwake = menu->addAction(tr("Keep awake"));
     keepAwake->setCheckable(true);

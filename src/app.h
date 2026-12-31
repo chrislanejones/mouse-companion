@@ -15,7 +15,7 @@ class QAction;
 class QScreen;
 class QSystemTrayIcon;
 
-enum class Tab { Clipboard, Emoji, Zones, Text, Settings };
+enum class Tab { Clipboard, Emoji, Zones, Text, Tools, Settings };
 
 struct Shortcut {
     QAction *action;
@@ -39,6 +39,7 @@ public:
     void pasteClip(const QString &id, bool plainText);
     void pasteEmoji(const QString &symbol);
     void copyText(const QString &text);
+    void spectacle(const QStringList &arguments); // KDE's screenshot tool
     void notify(const QString &title, const QString &text);
 
     // Zones. A layout is widths such as "1 1 1"; empty means KDE's normal halves.
@@ -59,10 +60,15 @@ public Q_SLOTS:
     Q_SCRIPTABLE void Show(int tab);
     Q_SCRIPTABLE void Snip();
     Q_SCRIPTABLE void ReadFiles(const QStringList &files);
+    Q_SCRIPTABLE void PickColor();
+    Q_SCRIPTABLE void Measure();
+    Q_SCRIPTABLE void KeepOnTop();
+    Q_SCRIPTABLE void ResizePictures(const QStringList &files);
     // Called by data/companion.js and data/zones.js
     Q_SCRIPTABLE void FocusReturned(const QString &windowClass);
     Q_SCRIPTABLE void LayoutApplied(const QString &screenKey, const QString &desktops);
     Q_SCRIPTABLE void DesktopsChanged();
+    Q_SCRIPTABLE void OnTopChanged(const QString &window, bool onTop);
 
 private:
     void clipboardChanged();

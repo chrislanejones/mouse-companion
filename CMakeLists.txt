@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(mouse-companion VERSION 0.2.0 LANGUAGES C CXX)
+project(mouse-companion VERSION 0.3.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -28,6 +28,7 @@ add_custom_command(
 
 add_library(companion STATIC
   src/awake.cpp src/emoji.cpp src/history.cpp src/keyboard.cpp src/kwin.cpp src/ocr.cpp
+  src/pictures.cpp
   fake-input.c fake-input-client.h)
 target_include_directories(companion PUBLIC src ${CMAKE_CURRENT_BINARY_DIR})
 target_link_libraries(companion PUBLIC
@@ -36,7 +37,8 @@ target_compile_options(companion PUBLIC $<$<COMPILE_LANGUAGE:CXX>:-Wall -Wextra>
 
 add_executable(mouse-companion
   src/main.cpp src/app.cpp src/popup.cpp src/clipboardpage.cpp src/emojipage.cpp
-  src/zonespage.cpp src/textpage.cpp src/settingspage.cpp data/resources.qrc)
+  src/zonespage.cpp src/textpage.cpp src/settingspage.cpp
+  src/toolspage.cpp src/ruler.cpp src/resizedialog.cpp data/resources.qrc)
 target_link_libraries(mouse-companion PRIVATE companion KF6::GlobalAccel KF6::ColorScheme)
 
 enable_testing()
@@ -47,11 +49,13 @@ add_test(NAME unit COMMAND unit -platform offscreen)
 set(BIN ${CMAKE_INSTALL_FULL_BINDIR}/mouse-companion)
 configure_file(data/mouse-companion.desktop.in mouse-companion.desktop @ONLY)
 configure_file(data/mouse-companion-ocr.desktop.in mouse-companion-ocr.desktop @ONLY)
+configure_file(data/mouse-companion-resize.desktop.in mouse-companion-resize.desktop @ONLY)
 install(TARGETS mouse-companion)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/mouse-companion.desktop
   DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-# Dolphin ignores a right-click menu file that is not executable.
+# Dolphin ignores right-click menu files that are not executable.
 install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/mouse-companion-ocr.desktop
+    ${CMAKE_CURRENT_BINARY_DIR}/mouse-companion-resize.desktop
   DESTINATION ${CMAKE_INSTALL_DATADIR}/kio/servicemenus)
 install(FILES data/mouse-companion.svg
   DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)

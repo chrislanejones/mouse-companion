@@ -16,13 +16,6 @@
 #include <QSpinBox>
 #include <QVBoxLayout>
 
-static QLabel *heading(const QString &text)
-{
-    auto *label = new QLabel("<b>" + text + "</b>");
-    label->setContentsMargins(0, 8, 0, 0);
-    return label;
-}
-
 SettingsPage::SettingsPage(App &app)
     : m_app(app)
 {

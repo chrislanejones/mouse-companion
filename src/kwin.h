@@ -18,6 +18,7 @@ public:
                      const QStringList &doneDesktops);
     void moveToZone(int step, const QStringList &zonedScreens);
     void focusPrevious();
+    void toggleOnTop();
     void editZones(); // KDE's own full-screen editor (Win+T)
 
     // Names a monitor by make, model and serial, so it is known on any port.

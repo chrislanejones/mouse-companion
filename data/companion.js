@@ -42,6 +42,8 @@ function openAtPointer(window) {
 
 workspace.windowAdded.connect(window => {
     if (isPopup(window)) openAtPointer(window);
+    // Its other windows too, or one could open unseen behind a window you keep on top.
+    else if (window.resourceClass == APP) window.keepAbove = true;
 });
 
 workspace.windowActivated.connect(window => {
