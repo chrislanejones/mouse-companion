@@ -3,9 +3,12 @@
 #include "history.h"
 #include "keyboard.h"
 #include "kwin.h"
+#include "remaps.h"
 #include "workspaces.h"
 
+#include <KModifierKeyInfo>
 #include <QKeySequence>
+#include <QPointer>
 #include <QObject>
 #include <QStringList>
 #include <functional>
@@ -37,6 +40,7 @@ public:
     Awake awake;
     KWin kwin;
     Workspaces workspaces;
+    Remaps remaps;
 
     void pasteClip(const QString &id, bool plainText);
     void pasteEmoji(const QString &symbol);
@@ -53,6 +57,12 @@ public:
     bool ownsAllShortcuts() const;
     void takeShortcuts();
 
+    struct Holder {
+        QString name; // empty when the keys are free
+        bool own = false;
+    };
+    Holder usedBy(const QKeySequence &keys) const; // not counting remapped shortcuts
+
     bool recordingPaused() const { return m_paused; }
     void setRecordingPaused(bool paused);
     bool startsAtLogin() const;
@@ -65,6 +75,7 @@ public Q_SLOTS:
     Q_SCRIPTABLE void PickColor();
     Q_SCRIPTABLE void Measure();
     Q_SCRIPTABLE void KeepOnTop();
+    Q_SCRIPTABLE void RemapKeys();
     Q_SCRIPTABLE void OpenWorkspace(const QString &name);
     Q_SCRIPTABLE void ResizePictures(const QStringList &files);
     // Called by data/companion.js, data/zones.js and data/workspaces.js
@@ -84,6 +95,9 @@ private:
     QStringList zonedScreens() const;
     void addShortcut(const QString &id, const QString &text, const QKeySequence &keys, std::function<void()> run);
     void makeTray();
+    void listenForRemaps();
+    void runRemap(const ShortcutRemap &remap);
+    bool modifierHeld() const;
 
     Keyboard m_keyboard;
     Popup *m_popup = nullptr;
@@ -95,4 +109,10 @@ private:
     bool m_paused = false;
     bool m_snipping = false;
     QTimer m_pasteFallback;
+
+    QList<QAction *> m_remapActions;
+    KModifierKeyInfo m_modifiers;
+    std::function<void()> m_onRelease; // the remapped shortcut that waits for your fingers
+    QTimer m_releaseTooLate;
+    QPointer<QWidget> m_keysDialog;
 };

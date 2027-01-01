@@ -41,7 +41,7 @@ int main(int argc, char *argv[])
     QApplication::setApplicationName("mouse-companion");
     QApplication::setOrganizationName("mouse-companion");
     QApplication::setApplicationDisplayName("Mouse Companion");
-    QApplication::setApplicationVersion("0.5.0");
+    QApplication::setApplicationVersion("0.6.0");
     QApplication::setDesktopFileName("mouse-companion"); // KWin's scripts know the app by this
     QApplication::setQuitOnLastWindowClosed(false);
     QApplication::setWindowIcon(QIcon::fromTheme("mouse-companion", QIcon(":/mouse-companion.svg")));
@@ -58,6 +58,7 @@ int main(int argc, char *argv[])
         {"color", "PickColor", "Pick a color from the screen.", false},
         {"measure", "Measure", "Measure something on the screen.", false},
         {"on-top", "KeepOnTop", "Keep the current window on top, or stop.", false},
+        {"keys", "RemapKeys", "Remap keys and shortcuts.", false},
         {"ocr", "ReadFiles", "Read the text in these PDFs or pictures.", true},
         {"resize", "ResizePictures", "Make smaller copies of these pictures.", true},
     };

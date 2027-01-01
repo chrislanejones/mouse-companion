@@ -60,6 +60,9 @@ ToolsPage::ToolsPage(App &app)
     all->addWidget(button("window-keep-above", tr("Keep my window on top"), [this] { m_app.KeepOnTop(); }));
     all->addWidget(note(tr("It stays above the others until you do this again.")));
 
+    all->addWidget(heading(tr("Keyboard")));
+    all->addWidget(button("input-keyboard", tr("Remap keys and shortcuts…"), [this] { m_app.RemapKeys(); }));
+
     all->addWidget(heading(tr("Pictures")));
     all->addWidget(button("transform-scale", tr("Resize pictures…"), [this] {
         const auto files = QFileDialog::getOpenFileNames(this, tr("Pictures to resize"), {},

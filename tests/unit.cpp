@@ -3,6 +3,7 @@
 #include "keyboard.h"
 #include "kwin.h"
 #include "pictures.h"
+#include "remaps.h"
 #include "workspaces.h"
 
 #include <QTemporaryDir>
@@ -265,6 +266,49 @@ private Q_SLOTS:
         QCOMPARE(findLauncher("", "twowindow").id, "two-launcher");
         QVERIFY(findLauncher("", "nothing-has-this-name").id.isEmpty());
         qunsetenv("XDG_DATA_HOME");
+    }
+
+    void remappedKeys()
+    {
+        QTemporaryDir folder;
+        qputenv("XDG_CONFIG_HOME", folder.path().toUtf8());
+        const auto read = [&](const QString &name) {
+            QFile file(folder.filePath(name));
+            return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+        };
+        const auto caps = Remaps::keyAt(66), a = Remaps::keyAt(38);
+        QCOMPARE(caps.from, "CAPS");
+        QCOMPARE(caps.label, "Caps Lock");
+        QCOMPARE(a.label, "A");
+        {
+            Remaps remaps(folder.path());
+            QCOMPARE(remaps.setKey({caps.from, caps.label, "Escape"}), "");
+            QCOMPARE(remaps.setKey({a.from, a.label, "b"}), "");
+            QCOMPARE(remaps.setKey({"ESC", "Esc", "Control_L"}), "");
+            // One that cannot work changes nothing.
+            const auto before = read("xkb/symbols/mousecompanion");
+            QVERIFY(!remaps.setKey({"NOPE", "?", "Escape"}).isEmpty());
+            QCOMPARE(read("xkb/symbols/mousecompanion"), before);
+            QCOMPARE(remaps.keys().size(), 3);
+            QVERIFY(read("kxkbrc").contains("mousecompanion:keys"));
+        }
+        Remaps remaps(folder.path());
+        QCOMPARE(remaps.keys().size(), 3);
+        for (const auto &key : QList(remaps.keys()))
+            QCOMPARE(remaps.removeKey(key.from), "");
+        QVERIFY(!QFile::exists(folder.filePath("xkb/rules/evdev")));
+        QVERIFY(!read("kxkbrc").contains("mousecompanion"));
+        qunsetenv("XDG_CONFIG_HOME");
+    }
+
+    void everyKeyIsReal()
+    {
+        for (const auto &key : knownKeys()) {
+            if (key.qt != Qt::Key_unknown)
+                QVERIFY2(symbolFor(QKeySequence(key.qt)) != 0, qPrintable(key.label));
+        }
+        QCOMPARE(symbolFor(QKeySequence("Ctrl+C")), uint('c'));
+        QCOMPARE(symbolFor(QKeySequence("Alt+Left")), 0xff51u);
     }
 
     void terminals()

@@ -1,5 +1,6 @@
 #include "app.h"
 
+#include "keysdialog.h"
 #include "ocr.h"
 #include "popup.h"
 #include "pictures.h"
@@ -11,6 +12,7 @@
 #include <KSystemClipboard>
 #include <QAction>
 #include <QApplication>
+#include <QDesktopServices>
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
@@ -31,7 +33,7 @@ static QString dataFolder()
 }
 
 App::App()
-    : history(dataFolder()), workspaces(dataFolder(), &kwin)
+    : history(dataFolder()), workspaces(dataFolder(), &kwin), remaps(dataFolder())
 {
     QSettings settings;
     history.setLimit(settings.value("history/limit", 200).toInt());
@@ -61,6 +63,18 @@ App::App()
     addShortcut("workspaces", tr("Workspaces"), QKeySequence("Meta+Ctrl+`"), [this] { Show(int(Tab::Workspaces)); });
     connect(&workspaces, &Workspaces::message, this, &App::notify);
     addShortcut("measure", tr("Measure the screen"), QKeySequence("Meta+Ctrl+Shift+M"), [this] { Measure(); });
+
+    connect(&remaps, &Remaps::shortcutsChanged, this, &App::listenForRemaps);
+    listenForRemaps();
+    m_releaseTooLate.setSingleShot(true);
+    m_releaseTooLate.setInterval(5000);
+    connect(&m_releaseTooLate, &QTimer::timeout, this, [this] { m_onRelease = {}; });
+    connect(&m_modifiers, &KModifierKeyInfo::keyPressed, this, [this] {
+        if (!m_onRelease || modifierHeld())
+            return;
+        m_releaseTooLate.stop();
+        std::exchange(m_onRelease, {})();
+    });
 
     // Normally KWin says when focus is back. This covers it never saying so.
     m_pasteFallback.setSingleShot(true);
@@ -149,7 +163,10 @@ void App::pressPaste(const QString &windowClass)
         return;
     m_pastePending = false;
     m_pasteFallback.stop();
-    m_keyboard.paste(windowClass);
+    const auto &moved = remaps.keys();
+    m_keyboard.paste(windowClass, std::any_of(moved.cbegin(), moved.cend(), [](auto &key) {
+                         return key.from == "LCTL" || key.from == "LFSH" || key.from == "AB04"; // where V is
+                     }));
     if (m_restore.isEmpty())
         return;
     QTimer::singleShot(800, this, [this, id = std::exchange(m_restore, {})] {
@@ -420,6 +437,89 @@ void App::takeShortcuts()
             KGlobalAccel::stealShortcutSystemwide(shortcut.wanted);
         accel->setShortcut(shortcut.action, {shortcut.wanted}, KGlobalAccel::NoAutoloading);
     }
+}
+
+App::Holder App::usedBy(const QKeySequence &keys) const
+{
+    for (const auto &shortcut : m_shortcuts) {
+        if (KGlobalAccel::self()->shortcut(shortcut.action).contains(keys))
+            return {shortcut.action->text(), true};
+    }
+    for (const auto &holder : KGlobalAccel::globalShortcutsByKey(keys)) {
+        if (holder.componentUniqueName() != QCoreApplication::applicationName())
+            return {holder.friendlyName(), false};
+    }
+    return {};
+}
+
+// --- Remapped shortcuts ------------------------------------------------------
+
+void App::RemapKeys()
+{
+    m_popup->hide();
+    if (!m_keysDialog)
+        m_keysDialog = new KeysDialog(*this);
+    m_keysDialog->show();
+    m_keysDialog->raise();
+    m_keysDialog->activateWindow();
+}
+
+void App::listenForRemaps()
+{
+    auto *accel = KGlobalAccel::self();
+    for (auto *action : std::as_const(m_remapActions)) {
+        const auto keys = action->data().value<QKeySequence>();
+        const auto &now = remaps.shortcuts();
+        if (std::none_of(now.cbegin(), now.cend(), [&](auto &remap) { return remap.from == keys; }))
+            accel->removeAllShortcuts(action);
+        action->deleteLater();
+    }
+    m_remapActions.clear();
+    for (const auto &remap : remaps.shortcuts()) {
+        const auto keys = remap.from.toString(QKeySequence::PortableText);
+        auto *action = new QAction(tr("Remapped: %1").arg(remap.to.simplified().left(40)), this);
+        action->setObjectName("remap " + keys);
+        action->setData(QVariant::fromValue(remap.from));
+        connect(action, &QAction::triggered, this, [this, remap] { runRemap(remap); });
+        for (int i = 0; i < 5 && usedElsewhere(remap.from); ++i) // you said yes to this when adding it
+            KGlobalAccel::stealShortcutSystemwide(remap.from);
+        accel->setShortcut(action, {remap.from}, KGlobalAccel::NoAutoloading);
+        m_remapActions << action;
+    }
+}
+
+bool App::modifierHeld() const
+{
+    return m_modifiers.isKeyPressed(Qt::Key_Control) || m_modifiers.isKeyPressed(Qt::Key_Shift)
+        || m_modifiers.isKeyPressed(Qt::Key_Alt) || m_modifiers.isKeyPressed(Qt::Key_Meta);
+}
+
+void App::runRemap(const ShortcutRemap &remap)
+{
+    if (remap.kind == ShortcutRemap::Open) {
+        const auto target = remap.to.trimmed();
+        const auto url = QUrl::fromUserInput(target, QDir::homePath(), QUrl::AssumeLocalFile);
+        auto words = QProcess::splitCommand(target);
+        const bool command = !words.isEmpty() && !QStandardPaths::findExecutable(words[0]).isEmpty();
+        if (command ? !QProcess::startDetached(words.takeFirst(), words) : !QDesktopServices::openUrl(url))
+            notify(tr("Could not open that"), target);
+        return;
+    }
+    if (!m_keyboard.canSend()) {
+        notify(tr("Cannot press keys"), tr("This needs a newer KDE Plasma."));
+        return;
+    }
+    // Your fingers are still on the old keys, which would mix with the new ones.
+    m_onRelease = [this, remap] {
+        if (remap.kind == ShortcutRemap::Type)
+            m_keyboard.type(remap.to);
+        else
+            m_keyboard.press(QKeySequence(remap.to, QKeySequence::PortableText));
+    };
+    if (modifierHeld())
+        m_releaseTooLate.start();
+    else
+        std::exchange(m_onRelease, {})();
 }
 
 // --- Startup, tray, notifications --------------------------------------------
