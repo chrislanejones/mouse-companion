@@ -3,6 +3,7 @@
 #include "keyboard.h"
 #include "kwin.h"
 #include "pictures.h"
+#include "workspaces.h"
 
 #include <QTemporaryDir>
 #include <QTest>
@@ -226,6 +227,44 @@ private Q_SLOTS:
         QVERIFY(resizeCopy(file.fileName(), 100, &why).isEmpty());
         QVERIFY(!why.isEmpty());
         QCOMPARE(QDir(folder.path()).entryList(QDir::Files).size(), 1);
+    }
+
+    void workspacesAreKept()
+    {
+        QTemporaryDir folder;
+        {
+            Workspaces all(folder.path(), nullptr);
+            QCOMPARE(all.freeName(), "Workspace 1");
+            all.captured("Work", R"([{"app":"","class":"b"},{"app":"","class":"a"},{"app":"","class":"b"}])");
+            all.captured("Workspace 1", R"([{"app":"","class":"c"}])");
+            all.captured("Empty", "[]");
+            QCOMPARE(all.freeName(), "Workspace 2");
+            all.captured("Workspace 1", R"([{"app":"","class":"d"}])");
+        }
+        Workspaces all(folder.path(), nullptr);
+        QCOMPARE(all.names(), (QStringList{"Work", "Workspace 1"}));
+        QCOMPARE(all.apps("Work"), "a, b ×2");
+        QCOMPARE(all.apps("Workspace 1"), "d");
+        all.remove("Work");
+        QCOMPARE(all.names(), QStringList{"Workspace 1"});
+    }
+
+    void launchers()
+    {
+        QTemporaryDir folder;
+        qputenv("XDG_DATA_HOME", folder.path().toUtf8());
+        QDir(folder.path()).mkpath("applications");
+        const auto write = [&](const QString &name, const QByteArray &text) {
+            QFile file(folder.filePath("applications/" + name));
+            QVERIFY(file.open(QIODevice::WriteOnly));
+            file.write(text);
+        };
+        write("org.test.one.desktop", "[Desktop Entry]\nName=One\nName[es]=Uno\n[Desktop Action x]\nName=Wrong\n");
+        write("two-launcher.desktop", "[Desktop Entry]\nName=Two\nStartupWMClass=TwoWindow\n");
+        QCOMPARE(findLauncher("org.test.one", "one").name, "One");
+        QCOMPARE(findLauncher("", "twowindow").id, "two-launcher");
+        QVERIFY(findLauncher("", "nothing-has-this-name").id.isEmpty());
+        qunsetenv("XDG_DATA_HOME");
     }
 
     void terminals()

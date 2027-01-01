@@ -6,6 +6,7 @@
 #include "settingspage.h"
 #include "textpage.h"
 #include "toolspage.h"
+#include "workspacespage.h"
 #include "zonespage.h"
 
 #include <QApplication>
@@ -90,6 +91,7 @@ Popup::Popup(App &app)
     addTab(new EmojiPage(app, *this), "smiley", tr("Emoji"));
     addTab(new AccentsPage(app, *this), "accessories-character-map", tr("Accents and symbols"));
     addTab(new ZonesPage(app), "view-grid", tr("Zones"));
+    addTab(new WorkspacesPage(app), "window-duplicate", tr("Workspaces"));
     addTab(m_text = new TextPage(app), "document-scan", tr("Text from images and PDFs"));
     addTab(new ToolsPage(app), "tools", tr("Tools"));
     addTab(new SettingsPage(app), "configure", tr("Quick settings"));
@@ -110,7 +112,7 @@ void Popup::addTab(Page *page, const QString &icon, const QString &name)
     auto *button = new QToolButton;
     button->setIcon(QIcon::fromTheme(icon));
     button->setIconSize({22, 22});
-    button->setFixedSize(44, 36);
+    button->setFixedSize(38, 36);
     button->setCheckable(true);
     button->setAutoRaise(true);
     button->setFocusPolicy(Qt::NoFocus);

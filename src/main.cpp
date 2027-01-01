@@ -41,7 +41,7 @@ int main(int argc, char *argv[])
     QApplication::setApplicationName("mouse-companion");
     QApplication::setOrganizationName("mouse-companion");
     QApplication::setApplicationDisplayName("Mouse Companion");
-    QApplication::setApplicationVersion("0.4.0");
+    QApplication::setApplicationVersion("0.5.0");
     QApplication::setDesktopFileName("mouse-companion"); // KWin's scripts know the app by this
     QApplication::setQuitOnLastWindowClosed(false);
     QApplication::setWindowIcon(QIcon::fromTheme("mouse-companion", QIcon(":/mouse-companion.svg")));
@@ -50,7 +50,7 @@ int main(int argc, char *argv[])
     parser.setApplicationDescription("Clipboard history, emoji, screen zones, text from images, small tools, and keep awake.");
     parser.addHelpOption();
     parser.addVersionOption();
-    const QStringList tabs{"clipboard", "emoji", "accents", "zones", "text", "tools", "settings"}; // as in enum Tab
+    const QStringList tabs{"clipboard", "emoji", "accents", "zones", "workspaces", "text", "tools", "settings"}; // as in enum Tab
     for (const auto &tab : tabs)
         parser.addOption({tab, "Open the " + tab + " tab."});
     const struct { QString option, method, help; bool files; } commands[] = {
@@ -63,6 +63,7 @@ int main(int argc, char *argv[])
     };
     for (const auto &command : commands)
         parser.addOption({command.option, command.help});
+    parser.addOption({"open-workspace", "Open the saved workspace with this name.", "name"});
     parser.addOption({"hidden", "Start in the background."});
     parser.addPositionalArgument("files", "Files for --ocr and --resize.", "[files...]");
     parser.process(qt);
@@ -84,6 +85,10 @@ int main(int argc, char *argv[])
                 files << QFileInfo(file).absoluteFilePath();
             arguments << files;
         }
+    }
+    if (parser.isSet("open-workspace")) {
+        method = "OpenWorkspace";
+        arguments = {parser.value("open-workspace")};
     }
     auto call = QDBusMessage::createMethodCall(Name, "/Companion", "org.mousecompanion.Companion", method);
     call.setArguments(arguments);

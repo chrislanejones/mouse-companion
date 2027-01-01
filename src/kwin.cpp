@@ -5,7 +5,6 @@
 #include <QDBusPendingCallWatcher>
 #include <QDBusReply>
 #include <QFile>
-#include <QJsonArray>
 #include <QJsonDocument>
 #include <QRegularExpression>
 #include <QScreen>
@@ -13,6 +12,7 @@
 
 static const auto Service = QStringLiteral("org.kde.KWin");
 static const auto Helper = QStringLiteral("mouse-companion");
+static const auto Opener = QStringLiteral("mouse-companion-workspace");
 
 static QDBusMessage scripting(const QString &method, const QVariantList &arguments)
 {
@@ -42,6 +42,7 @@ KWin::KWin(QObject *parent) : QObject(parent) {}
 
 KWin::~KWin()
 {
+    closeWorkspaceScript();
     QDBusConnection::sessionBus().call(scripting("unloadScript", {Helper}), QDBus::Block, 1000);
     QFile::remove(scriptFile(Helper));
 }
@@ -77,7 +78,7 @@ bool KWin::start()
 void KWin::runOnce(const QString &call)
 {
     const auto name = QStringLiteral("mouse-companion-%1").arg(++m_count);
-    const int id = load(resource("zones.js") + '\n' + call + '\n', name);
+    const int id = load(resource("zones.js") + resource("workspaces.js") + '\n' + call + '\n', name);
     if (id < 0) {
         qWarning("KWin did not take the script: %s", qPrintable(call));
         return;
@@ -113,6 +114,25 @@ void KWin::focusPrevious()
 void KWin::toggleOnTop()
 {
     runOnce("toggleOnTop();");
+}
+
+void KWin::captureWorkspace(const QString &name)
+{
+    runOnce(QStringLiteral("captureWorkspace(...%1);").arg(quoted({name})));
+}
+
+void KWin::openWorkspace(const QJsonArray &windows)
+{
+    closeWorkspaceScript();
+    const int id = load(resource("zones.js") + resource("workspaces.js") + "\nopenWorkspace(..." + quoted(windows) + ");\n", Opener);
+    if (id >= 0)
+        runScript(id);
+}
+
+void KWin::closeWorkspaceScript()
+{
+    QDBusConnection::sessionBus().call(scripting("unloadScript", {Opener}), QDBus::Block, 1000);
+    QFile::remove(scriptFile(Opener));
 }
 
 void KWin::editZones()

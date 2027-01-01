@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(mouse-companion VERSION 0.4.0 LANGUAGES C CXX)
+project(mouse-companion VERSION 0.5.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -28,7 +28,7 @@ add_custom_command(
 
 add_library(companion STATIC
   src/awake.cpp src/emoji.cpp src/history.cpp src/keyboard.cpp src/kwin.cpp src/ocr.cpp
-  src/pictures.cpp
+  src/pictures.cpp src/workspaces.cpp
   fake-input.c fake-input-client.h)
 target_include_directories(companion PUBLIC src ${CMAKE_CURRENT_BINARY_DIR})
 target_link_libraries(companion PUBLIC
@@ -39,7 +39,7 @@ add_executable(mouse-companion
   src/main.cpp src/app.cpp src/popup.cpp src/clipboardpage.cpp
   src/gridpage.cpp src/emojipage.cpp src/accentspage.cpp
   src/zonespage.cpp src/textpage.cpp src/settingspage.cpp
-  src/toolspage.cpp src/ruler.cpp src/resizedialog.cpp data/resources.qrc)
+  src/workspacespage.cpp src/toolspage.cpp src/ruler.cpp src/resizedialog.cpp data/resources.qrc)
 target_link_libraries(mouse-companion PRIVATE companion KF6::GlobalAccel KF6::ColorScheme)
 
 enable_testing()

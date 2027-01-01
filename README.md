@@ -10,6 +10,7 @@ Wayland, which is the default there.
 | Emoji | Type a word, press Enter, it lands in your text | Win+. |
 | Accents | Type a letter for its accents, or a word such as "degree" for a symbol | Win+; |
 | Zones | Splits each monitor into columns, like FancyZones | Win+← and Win+→ |
+| Workspaces | Saves which apps are open and where, and opens them again | Win+Ctrl+` |
 | Text | Reads the words in scanned PDFs and pictures | Win+Shift+T to snip the screen |
 | Tools | Screenshot, record, pick a color, measure, keep a window on top, resize pictures | See below |
 | Quick settings | System, light or dark colors, keep awake, shortcut keys | |
@@ -44,6 +45,10 @@ installed on Arch or CachyOS, so please open an issue if something is off.
 - **Zones.** A super-wide monitor is set to thirds the first time it is plugged
   in. Other screens are left alone. Hold Shift while dragging a window to drop it
   in a zone. These are KDE's own tiles, so a layout you draw by hand (Win+T) is kept.
+- **Workspaces** cover the virtual desktop you are on. Opening one moves windows that are
+  already open and starts the rest; your other windows are left alone. Apps start
+  fresh, without the files they had open. For a shortcut or icon of its own, run
+  `mouse-companion --open-workspace "Work"`.
 - **Scanned PDFs.** Right-click one in Dolphin and choose **Extract text**, or drop
   it on the Text tab. **Save searchable PDF** makes a copy with selectable words.
   Nothing leaves your computer.
@@ -53,7 +58,7 @@ installed on Arch or CachyOS, so please open an issue if something is off.
   recorded. Anything else you copy is kept, readable only by your user, until it is
   pushed out by newer copies or you clear it. **Pause** stops recording.
 - **Shift+Enter** or Shift+click pastes without formatting. **Ctrl+P** pins, **Delete**
-  deletes, **Ctrl+1** to **Ctrl+7** switch tabs, and **Esc** closes.
+  deletes, **Ctrl+1** to **Ctrl+8** switch tabs, and **Esc** closes.
 - **Tools** use PowerToys' keys: **Win+Shift+C** picks a color, **Win+Ctrl+T** keeps the
   window you are in on top, and **Win+Ctrl+Shift+M** measures. Screenshots and
   recordings open Spectacle.
@@ -80,6 +85,7 @@ file before letting it press keys.
 | `src/pictures.cpp`, `src/ruler.cpp` | Resizing and color text, and the screen ruler |
 | `data/companion.js` | Runs inside KWin: opens the window at the pointer |
 | `data/zones.js` | Runs inside KWin: builds zones and moves windows |
+| `data/workspaces.js`, `src/workspaces.cpp` | Saves and places windows; starts missing apps |
 
 A new tab is a `Page` class, one `addTab` line in `src/popup.cpp`, and a name in the
 `Tab` list in `src/app.h`. The emoji list comes from

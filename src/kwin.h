@@ -1,4 +1,5 @@
 #pragma once
+#include <QJsonArray>
 #include <QList>
 #include <QObject>
 #include <QStringList>
@@ -19,6 +20,9 @@ public:
     void moveToZone(int step, const QStringList &zonedScreens);
     void focusPrevious();
     void toggleOnTop();
+    void captureWorkspace(const QString &name);
+    void openWorkspace(const QJsonArray &windows); // stays loaded, to place windows as they open
+    void closeWorkspaceScript();
     void editZones(); // KDE's own full-screen editor (Win+T)
 
     // Names a monitor by make, model and serial, so it is known on any port.

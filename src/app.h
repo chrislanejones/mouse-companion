@@ -3,6 +3,7 @@
 #include "history.h"
 #include "keyboard.h"
 #include "kwin.h"
+#include "workspaces.h"
 
 #include <QKeySequence>
 #include <QObject>
@@ -15,7 +16,7 @@ class QAction;
 class QScreen;
 class QSystemTrayIcon;
 
-enum class Tab { Clipboard, Emoji, Accents, Zones, Text, Tools, Settings };
+enum class Tab { Clipboard, Emoji, Accents, Zones, Workspaces, Text, Tools, Settings };
 
 struct Shortcut {
     QAction *action;
@@ -35,6 +36,7 @@ public:
     History history;
     Awake awake;
     KWin kwin;
+    Workspaces workspaces;
 
     void pasteClip(const QString &id, bool plainText);
     void pasteEmoji(const QString &symbol);
@@ -63,12 +65,15 @@ public Q_SLOTS:
     Q_SCRIPTABLE void PickColor();
     Q_SCRIPTABLE void Measure();
     Q_SCRIPTABLE void KeepOnTop();
+    Q_SCRIPTABLE void OpenWorkspace(const QString &name);
     Q_SCRIPTABLE void ResizePictures(const QStringList &files);
-    // Called by data/companion.js and data/zones.js
+    // Called by data/companion.js, data/zones.js and data/workspaces.js
     Q_SCRIPTABLE void FocusReturned(const QString &windowClass);
     Q_SCRIPTABLE void LayoutApplied(const QString &screenKey, const QString &desktops);
     Q_SCRIPTABLE void DesktopsChanged();
     Q_SCRIPTABLE void OnTopChanged(const QString &window, bool onTop);
+    Q_SCRIPTABLE void WorkspaceCaptured(const QString &name, const QString &windows);
+    Q_SCRIPTABLE void WorkspaceFilled(const QString &numbers, bool first);
 
 private:
     void clipboardChanged();

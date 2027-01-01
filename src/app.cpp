@@ -25,8 +25,13 @@
 #include <QSystemTrayIcon>
 #include <QTemporaryFile>
 
+static QString dataFolder()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/mouse-companion";
+}
+
 App::App()
-    : history(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/mouse-companion")
+    : history(dataFolder()), workspaces(dataFolder(), &kwin)
 {
     QSettings settings;
     history.setLimit(settings.value("history/limit", 200).toInt());
@@ -53,6 +58,8 @@ App::App()
     // The same keys as PowerToys.
     addShortcut("color", tr("Pick a color"), QKeySequence("Meta+Shift+C"), [this] { PickColor(); });
     addShortcut("on-top", tr("Keep window on top"), QKeySequence("Meta+Ctrl+T"), [this] { KeepOnTop(); });
+    addShortcut("workspaces", tr("Workspaces"), QKeySequence("Meta+Ctrl+`"), [this] { Show(int(Tab::Workspaces)); });
+    connect(&workspaces, &Workspaces::message, this, &App::notify);
     addShortcut("measure", tr("Measure the screen"), QKeySequence("Meta+Ctrl+Shift+M"), [this] { Measure(); });
 
     // Normally KWin says when focus is back. This covers it never saying so.
@@ -264,6 +271,23 @@ void App::KeepOnTop()
 void App::OnTopChanged(const QString &window, bool onTop)
 {
     notify(onTop ? tr("Stays on top") : tr("No longer on top"), window);
+}
+
+void App::OpenWorkspace(const QString &name)
+{
+    if (!m_popup->pinned())
+        m_popup->hide();
+    workspaces.open(name);
+}
+
+void App::WorkspaceCaptured(const QString &name, const QString &windows)
+{
+    workspaces.captured(name, windows);
+}
+
+void App::WorkspaceFilled(const QString &numbers, bool first)
+{
+    workspaces.filled(numbers, first);
 }
 
 void App::ResizePictures(const QStringList &files)
